@@ -131,4 +131,7 @@ Ensure that the backend application and database are running before starting the
 
 ## Author
 
-Developed as a full-stack application to demonstrate Angular development, authentication, reactive forms, and REST API integration.
+**Md Emad Fazal**
+
+Java Full Stack Developer | Java | Spring Boot | Angular
+
