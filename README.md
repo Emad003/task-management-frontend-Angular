@@ -1,59 +1,134 @@
-# TaskManagementSystem
+# Task Management System - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.30.
+A responsive task management application developed using Angular and TypeScript. The application allows authenticated users to create, view, update, and delete tasks through RESTful API integration with a Spring Boot backend.
 
-## Development server
+## Features
 
-To start a local development server, run:
+### Authentication
+- User registration and login
+- JWT-based authentication
+- Route protection using Angular Guards
+- HTTP Interceptor for attaching JWT tokens to API requests
+- Logout functionality
+
+### Task Management
+- Create new tasks
+- View all tasks
+- Retrieve individual task details
+- Update existing tasks
+- Delete tasks
+- Display task status and due dates
+
+### User Interface
+- Responsive dashboard
+- Tailwind CSS styling
+- Reactive Forms with validation
+- Dynamic task status indicators
+- Conditional rendering using Angular control flow
+
+## Technology Stack
+
+- Angular
+- TypeScript
+- Tailwind CSS
+- RxJS
+- Angular Reactive Forms
+- Angular Router
+- REST APIs
+- JWT Authentication
+
+## Project Structure
+
+```text
+src/
+└── app/
+    ├── core/
+    │   ├── guards/
+    │   ├── interceptor/
+    │   ├── models/
+    │   └── service/
+    │
+    ├── feature/
+    │   ├── auth/
+    │   │   ├── login/
+    │   │   └── signup/
+    │   │
+    │   └── dashboard/
+    │
+    ├── app.config.ts
+    ├── app.routes.ts
+    └── app.ts
+```
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- Angular CLI
+- Running Spring Boot backend
+
+### Clone the Repository
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+### Navigate to the Project
+
+```bash
+cd task-management-frontend
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Start the Development Server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open the application at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Backend Integration
 
-```bash
-ng generate --help
+The frontend communicates with the Spring Boot backend through REST APIs.
+
+Default backend URL:
+
+```text
+http://localhost:8081
 ```
 
-## Building
+Ensure that the backend application and database are running before starting the application.
 
-To build the project run:
+## Authentication Flow
 
-```bash
-ng build
-```
+1. Users register using the signup page.
+2. Users authenticate using their email and password.
+3. The backend validates credentials and returns a JWT.
+4. The frontend stores the authentication token.
+5. An HTTP Interceptor attaches the token to protected API requests.
+6. Angular Guards control access to protected routes.
+7. Logout clears the stored authentication data.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Future Improvements
 
-## Running unit tests
+- Task filtering and searching
+- Pagination
+- Task status management
+- Dashboard analytics
+- Improved loading and error handling
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Author
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Developed as a full-stack application to demonstrate Angular development, authentication, reactive forms, and REST API integration.
