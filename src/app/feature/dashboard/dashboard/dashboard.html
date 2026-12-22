@@ -1,0 +1,86 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 p-4 text-slate-800 md:p-8">
+<div class="mx-auto max-w-6xl space-y-8">
+
+<header class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] ">
+  <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+    <h1 class="text-lg">Task Management Dashboard</h1>
+    <button class="relative overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[150%] before:-skew-x-12 before:bg-white/40 before:transition-transform before:duration-700 hover:before:translate-x-[400%] disabled:pointer-events-none motion-reduce:transform-none motion-reduce:transition-none motion-reduce:before:hidden px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-200 bg-gradient-to-b from-white to-slate-100 text-slate-700 shadow-[0_4px_0_#cbd5e1,0_10px_16px_-8px_rgba(15,23,42,.35)] hover:text-blue-700 active:shadow-[0_1px_0_#cbd5e1]" (click)="logout()">Logout</button>
+  </div>
+</header>
+
+<section class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] ">
+<h2 class="border-b border-slate-200 px-6 py-4 text-lg font-semibold text-slate-900">Welcome, {{ user?.name }}!</h2>
+<div class="p-4">
+<p>Here you can manage and track your tasks.</p>
+</div>
+</section>
+
+<div class="grid items-start gap-8 lg:grid-cols-[360px_minmax(0,1fr)]">
+<section class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] ">
+<h2 class="border-b border-slate-200 px-6 py-4 text-lg font-semibold text-slate-900">Create New Task</h2>
+<div class="p-4">
+<form class="grid gap-4" [formGroup]="taskForm" (ngSubmit)="selectedTask? updateTask():createTask()">
+  <div class="grid gap-1"><label class="font-bold" for="title">Title</label>
+    <input id="title" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 shadow-[inset_0_3px_6px_rgba(15,23,42,.09)] focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100" type="text" formControlName="title"></div>
+  <div class="grid gap-1"><label class="font-bold" for="description">Description</label>
+    <textarea id="description" rows="4" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 shadow-[inset_0_3px_6px_rgba(15,23,42,.09)] focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100" formControlName="description"></textarea></div>
+  <div class="grid gap-1"><label class="font-bold" for="dueDate">Due Date</label>
+    <input id="dueDate" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 shadow-[inset_0_3px_6px_rgba(15,23,42,.09)] focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100" type="date" formControlName="dueDate"></div>
+  <button class="relative overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[150%] before:-skew-x-12 before:bg-white/40 before:transition-transform before:duration-700 hover:before:translate-x-[400%] disabled:pointer-events-none motion-reduce:transform-none motion-reduce:transition-none motion-reduce:before:hidden px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 bg-gradient-to-b from-blue-500 to-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_5px_0_#1e3a8a,0_14px_20px_-8px_rgba(30,58,138,.6)] hover:brightness-110 active:shadow-[0_1px_0_#1e3a8a]" type="submit" [disabled]="taskForm.invalid">
+    @if(selectedTask) {Update Task} @else {Create Task}
+  </button>
+</form>
+</div>
+</section>
+
+<section class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] flex items-center justify-between !px-4 !py-2">
+    <h2 class="text-lg font-bold">My Tasks</h2>
+    <p class="font-bold">Total Tasks: {{ tasks.length }}</p>
+  </div>
+
+  @if (tasks.length > 0) {
+    @if(isLoading){
+      <p class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] !p-10 text-center font-bold">Task is Loading...</p>
+    }
+    @else {
+      <div class="grid gap-6 xl:grid-cols-2">
+        @for (task of tasks; track task.id) {
+<section class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] min-w-0 break-words">
+<h2 class="border-b border-slate-200 px-6 py-4 text-lg font-semibold text-slate-900">{{ task.title }}</h2>
+<div class="p-4">
+<div class="grid gap-2 break-words">
+  <p>{{ task.description }}</p>
+  <p class="justify-self-start rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">Status: {{ task.status }}</p>
+  <p>Due Date: {{ task.dueDate || 'Not specified' }}</p>
+  <div class="mt-2 flex flex-wrap gap-3">
+    <button class="relative overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[150%] before:-skew-x-12 before:bg-white/40 before:transition-transform before:duration-700 hover:before:translate-x-[400%] disabled:pointer-events-none motion-reduce:transform-none motion-reduce:transition-none motion-reduce:before:hidden px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-200 bg-gradient-to-b from-white to-slate-100 text-slate-700 shadow-[0_4px_0_#cbd5e1,0_10px_16px_-8px_rgba(15,23,42,.35)] hover:text-blue-700 active:shadow-[0_1px_0_#cbd5e1]" (click)="viewTaskById(task.id)">View Details</button>
+    <button class="relative overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[150%] before:-skew-x-12 before:bg-white/40 before:transition-transform before:duration-700 hover:before:translate-x-[400%] disabled:pointer-events-none motion-reduce:transform-none motion-reduce:transition-none motion-reduce:before:hidden px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 border border-slate-200 bg-gradient-to-b from-white to-slate-100 text-slate-700 shadow-[0_4px_0_#cbd5e1,0_10px_16px_-8px_rgba(15,23,42,.35)] hover:text-blue-700 active:shadow-[0_1px_0_#cbd5e1]" (click)="editTask(task)">Edit Task</button>
+    <button class="relative overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[150%] before:-skew-x-12 before:bg-white/40 before:transition-transform before:duration-700 hover:before:translate-x-[400%] disabled:pointer-events-none motion-reduce:transform-none motion-reduce:transition-none motion-reduce:before:hidden px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 border border-red-200 bg-gradient-to-b from-white to-red-50 text-red-600 shadow-[0_4px_0_#fecaca,0_10px_16px_-8px_rgba(153,27,27,.35)] active:shadow-[0_1px_0_#fecaca]" (click)="deleteTask(task.id)">Delete Task</button>
+  </div>
+</div>
+</div>
+</section>
+        }
+      </div>
+      @if (selectedTask) {
+<section class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] ">
+<h2 class="border-b border-slate-200 px-6 py-4 text-lg font-semibold text-slate-900">Task Details</h2>
+<div class="p-4">
+<div class="space-y-2 break-words">
+  <p><strong>Title:</strong> {{ selectedTask.title }}</p>
+  <p><strong>Description:</strong> {{ selectedTask.description }}</p>
+  <p><strong>Status:</strong> {{ selectedTask.status }}</p>
+  <p><strong>Due Date:</strong> {{ selectedTask.dueDate || 'Not specified' }}</p>
+</div>
+</div>
+</section>
+      }
+    }
+  } @else {
+    <p class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] !p-10 text-center font-bold">No tasks available.</p>
+  }
+</section>
+</div>
+</div>
+</div>

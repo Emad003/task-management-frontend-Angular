@@ -1,0 +1,47 @@
+<div class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50 to-slate-100 p-4 text-slate-800">
+  <div class="rounded-2xl border border-slate-200 bg-white shadow-[0_6px_0_#e2e8f0,0_28px_44px_-20px_rgba(15,23,42,.35)] w-full max-w-md">
+    <h2 class="border-b border-slate-200 px-6 py-4 text-lg font-semibold text-slate-900">Login</h2>
+
+    <form class="grid gap-5 p-5" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <!-- Email -->
+
+      @if (successMessage) {
+        <p class="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-bold text-green-700">{{ successMessage }}</p>
+      }
+
+      @if (errorMessage) {
+        <p class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-600">{{ errorMessage }}</p>
+      }
+
+      <div class="grid gap-1">
+        <label class="font-bold" for="email">Email</label>
+        <input id="email" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 shadow-[inset_0_3px_6px_rgba(15,23,42,.09)] focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100" (input)="errorMessage=''" type="email" formControlName="email" />
+
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.hasError('required')) {
+          <small class="text-sm font-bold text-red-600">Email is required</small>
+        }
+
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.hasError('email')) {
+          <small class="text-sm font-bold text-red-600">Please enter a valid email</small>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="grid gap-1">
+        <label class="font-bold" for="password">Password</label>
+        <input id="password" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 shadow-[inset_0_3px_6px_rgba(15,23,42,.09)] focus:bg-white focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100" type="password" formControlName="password" />
+
+        @if (loginForm.get('password')?.touched && loginForm.get('password')?.hasError('required')) {
+          <small class="text-sm font-bold text-red-600">Password is required</small>
+        }
+      </div>
+
+      <button class="relative overflow-hidden rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-1 before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-1/3 before:-translate-x-[150%] before:-skew-x-12 before:bg-white/40 before:transition-transform before:duration-700 hover:before:translate-x-[400%] disabled:pointer-events-none motion-reduce:transform-none motion-reduce:transition-none motion-reduce:before:hidden px-4 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 bg-gradient-to-b from-blue-500 to-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.4),0_5px_0_#1e3a8a,0_14px_20px_-8px_rgba(30,58,138,.6)] hover:brightness-110 active:shadow-[0_1px_0_#1e3a8a]" [disabled]="isLoading" type="submit">{{isLoading ? 'Logging':'Login'}}</button>
+
+      <p class="text-center text-sm">
+        Don't have an account?
+        <a class="font-bold text-blue-600 hover:underline" routerLink="/signup"> SignUp</a>
+      </p>
+    </form>
+  </div>
+</div>
